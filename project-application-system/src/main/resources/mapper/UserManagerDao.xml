@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.groupsix.projectgroupsix.dao.UserManagerDao">
+
+    <resultMap id="unitResultMap" type="com.groupsix.projectgroupsix.domain.User">
+        <result column="uid" property="uId" />
+        <result column="gid" property="gId" />
+    </resultMap>
+
+    <insert id="addUser">
+        insert
+        into user(username,gid)
+        values (#{username},#{gId});
+    </insert>
+
+
+    <delete id="deleteUser" parameterType="com.groupsix.projectgroupsix.domain.User">
+        delete
+        from user
+        where username = #{username}
+    </delete>
+    <delete id="removeUserById" parameterType="com.groupsix.projectgroupsix.domain.User">
+        delete
+        from user
+        where uid = #{uId}
+    </delete>
+
+    <delete id="deleteUgByGid" parameterType="com.groupsix.projectgroupsix.domain.UserGroup">
+    delete
+    from usergroup
+    where gid = #{gId}
+    </delete>
+
+    <select id="showUsers" resultType="user">
+    select *
+    from user
+    </select>
+
+    <select id="getUserById" resultType="user">
+        select *
+        from user
+        where uid = #{uId}
+    </select>
+</mapper>

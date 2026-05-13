@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.groupsix.projectgroupsix.dao.UnitDao">
+    <parameterMap id="unitParameterMap" type="com.groupsix.projectgroupsix.domain.Unit">
+        <parameter property="unitId" resultMap="unitResultMap"/>
+        <parameter property="uId" resultMap="unitResultMap"/>
+        <parameter property="unitName" resultMap="unitResultMap"/>
+        <parameter property="zipCode" resultMap="unitResultMap"/>
+    </parameterMap>
+
+    <parameterMap id="unitParameterMap2" type="com.groupsix.projectgroupsix.domain.User">
+        <parameter property="uId" resultMap="unitResultMap2"/>
+        <parameter property="gId" resultMap="unitResultMap2"/>
+    </parameterMap>
+
+    <resultMap id="unitResultMap" type="com.groupsix.projectgroupsix.domain.Unit">
+        <result column="unitid" property="unitId"/>
+        <result column="uid" property="uId"/>
+        <result column="unitname" property="unitName"/>
+        <result column="zipcode" property="zipCode"/>
+    </resultMap>
+
+    <resultMap id="unitResultMap2" type="com.groupsix.projectgroupsix.domain.User">
+        <result column="uid" property="uId"/>
+        <result column="gid" property="gId"/>
+    </resultMap>
+
+    <update id="updateUnitInfo" parameterMap="unitParameterMap">
+        update unit
+        <set>
+
+            <if test="unitName != null and unitName != ''">
+                unitname = #{unitName},
+            </if>
+            <if test="address != null and address != ''">
+                address = #{address},
+            </if>
+            <if test="corporation != null and corporation != ''">
+                corporation = #{corporation},
+            </if>
+            <if test="investment != null and investment != ''">
+                investment = #{investment},
+            </if>
+            <if test="type != null and type != ''">
+                type = #{type},
+            </if>
+            <if test="tel != null and tel != ''">
+                tel = #{tel},
+            </if>
+            <if test="email != null and email != ''">
+                email = #{email},
+            </if>
+            <if test="fax != null and fax != ''">
+                fax = #{fax},
+            </if>
+            <if test="zipCode != null and zipCode != ''">
+                zipcode = #{zipCode},
+            </if>
+            <if test="introduction != null and introduction != ''">
+                introduction = #{introduction}
+            </if>
+        </set>
+        where uid = #{uId};
+    </update>
+
+    <update id="updateUnitPassword" parameterMap="unitParameterMap2">
+        update user
+        <set>
+            <if test="password != null and password != ''">
+                password = #{password}
+            </if>
+        </set>
+        where uid = #{uId};
+    </update>
+
+    <select id="selectUnitInfo" resultMap="unitResultMap">
+        select *
+        from unit
+        where unit.uid = #{uId}
+    </select>
+
+    <select id="selectUnitId" resultType="java.lang.Integer" parameterMap="unitParameterMap">
+        select unitid from category_unit where categoryid = #{categoryId};
+    </select>
+
+    <select id="selectUnitIdByUid" resultType="java.lang.Integer" parameterMap="unitParameterMap">
+        select unitid from unit where uid = #{uId};
+    </select>
+
+    <insert id="insertProject" parameterType="com.groupsix.projectgroupsix.domain.Project">
+            INSERT INTO project (categoryid, unitid, applicant, grade, education, fill_date, status, future, analysis, way, result, projectname, capital, expert_opinion, score, ispass, temp1, Attribute_58, Attribute_59, Attribute_60)
+            VALUES (#{categoryId},#{unitId},#{applicant},#{grade},#{education},#{fillData},#{status},#{future},#{analysis},#{way},#{result},#{projectName},#{capital},#{expertOpinion},#{score},#{isPass},#{temp1},#{Attribute58},#{Attribute59},#{Attribute60})
+    </insert>
+    <delete id="deleteUnitByUnitId" parameterType="com.groupsix.projectgroupsix.domain.Unit">
+        delete
+        from unit
+        where unitid = #{unitId}
+    </delete>
+    <select id="getUnitById" resultMap="unitResultMap">
+        select *
+        from unit
+        where unitid = #{unitId}
+    </select>
+</mapper>

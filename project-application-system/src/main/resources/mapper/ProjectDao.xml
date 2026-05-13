@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+
+<mapper namespace="com.groupsix.projectgroupsix.dao.ProjectDao">
+    <parameterMap id="projectUpdateVO" type="com.groupsix.projectgroupsix.vo.ProjectUpdateVO">
+        <parameter property="projectId" resultMap="projectUpdateVO"/>
+        <parameter property="categoryId" resultMap="projectUpdateVO"/>
+        <parameter property="unitId" resultMap="projectUpdateVO"/>
+        <parameter property="fillData" resultMap="projectUpdateVO"/>
+        <parameter property="projectName" resultMap="projectUpdateVO"/>
+        <parameter property="expertOpinion" resultMap="projectUpdateVO"/>
+    </parameterMap>
+
+    <resultMap id="projectUpdateVO" type="com.groupsix.projectgroupsix.vo.ProjectUpdateVO">
+        <result column="project_id" property="projectId"/>
+        <result column="categoryid" property="categoryId"/>
+        <result column="unitid" property="unitId"/>
+        <result column="fill_date" property="fillData"/>
+        <result column="projectname" property="projectName"/>
+        <result column="expert_opinion" property="expertOpinion"/>
+    </resultMap>
+
+    <resultMap id="projectVO" type="com.groupsix.projectgroupsix.vo.ProjectVo">
+        <result column="project_id" property="projectId"/>
+        <result column="categoryname" property="categoryName"/>
+        <result column="projectname" property="projectName"/>
+        <result column="ispass" property="isPass"/>
+    </resultMap>
+
+    <resultMap id="projectMap" type="com.groupsix.projectgroupsix.domain.Project">
+        <result column="project_id" property="projectId"/>
+        <result column="categoryid" property="categoryId"/>
+        <result column="unitid" property="unitId"/>
+        <result column="fill_date" property="fillData"/>
+        <result column="projectname" property="projectName"/>
+        <result column="expert_opinion" property="expertOpinion"/>
+    </resultMap>
+
+    <update id="updateProjectInfo" parameterMap="projectUpdateVO">
+        update project
+        <set>
+            <if test="projectName != null and projectName != ''">
+                projectname = #{projectName},
+            </if>
+            <if test="applicant != null and applicant != ''">
+                applicant = #{applicant},
+            </if>
+            <if test="grade != null and grade != ''">
+                grade = #{grade},
+            </if>
+            <if test="education != null and education != ''">
+                education = #{education},
+            </if>
+            <if test="status != null and status != ''">
+                status = #{status},
+            </if>
+            <if test="future != null and future != ''">
+                future = #{future},
+            </if>
+            <if test="analysis != null and analysis != ''">
+                analysis = #{analysis},
+            </if>
+            <if test="way != null and way != ''">
+                way = #{way},
+            </if>
+            <if test="result != null and result != ''">
+                result = #{result},
+            </if>
+            <if test="capital != null and capital != ''">
+                capital = #{capital}
+            </if>
+        </set>
+        where project_id = #{projectId}
+    </update>
+
+    <select id="selectByConditions" resultMap="projectVO">
+        select
+        pc.categoryname,p.projectname,p.ispass,p.project_id
+        from project p inner join project_category pc on p.categoryid = pc.categoryid
+        <where>
+            <if test="projectName != null and projectName != ''">
+                and (p.projectname like concat('%',#{projectName},'%') or pc.categoryname like
+                concat('%',#{projectName},'%'))
+            </if>
+            <if test="repStarTime != null">
+                and pc.rep_start_time > #{repStarTime}
+            </if>
+            <if test="repStopTime != null ">
+                and  #{repStopTime} > pc.rep_stop_time
+            </if>
+            <if test="capital != null and capital != ''">
+                and p.capital like concat('%',#{capital},'%')
+            </if>
+
+
+            <if test="unitId != null">
+                and unitid = #{unitId}
+            </if>
+        </where>
+
+    </select>
+
+    <select id="selectByProjectId" resultMap="projectMap" parameterType="java.lang.Integer">
+        select *
+        from project
+        where project_id = #{projectId};
+    </select>
+    <select id="getByCid" resultMap="projectMap">
+        select *
+        from project
+        where categoryid=#{cid}
+    </select>
+
+</mapper>
